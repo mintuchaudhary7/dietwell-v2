@@ -11,7 +11,7 @@ import { LuTarget } from "react-icons/lu";
 import { IoMdTrendingDown } from "react-icons/io";
 import { IoMdTrendingUp } from "react-icons/io";
 
-export function LandingPage() {
+export default function LandingPage() {
   return (
     <div className="min-h-screen  bg-gradient-to-br from-emerald-50 via-background to-purple-50">
       {/* Hero Section */}
