@@ -18,13 +18,13 @@ import { useAppContext } from "@/context/appContext";
 import Card from "@/components/UI/Card";
 import StatCard from "@/components/UI/StatCard";
 import WeightLoss from "@/components/WeightLoss";
+import WeightGain from "@/components/WeightGain";
 
 export default function Dashboard() {
-  
   const { user, fetchUser } = useAppContext();
-  useEffect(() =>{
-   fetchUser();
-  }, [])
+  useEffect(() => {
+    fetchUser();
+  }, []);
   if (!user) return null;
 
   // const profile = {
@@ -65,11 +65,11 @@ export default function Dashboard() {
     goal: user.goal ?? "Not set",
   };
 
-  console.log(profile, "jd")
+  console.log(profile, "jd");
 
-  const [selectedGoal, setSelectedGoal] = useState<"loss" | "gain" | null>(
-    null,
-  );
+  // const [selectedGoal, setSelectedGoal] = useState<"loss" | "gain" | null>(
+  //   null,
+  // );
   return (
     <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-background to-purple-50">
       <motion.div
@@ -218,7 +218,21 @@ export default function Dashboard() {
           </motion.div>
         )} */}
 
-        <WeightLoss />
+        {profile.goal === "Weight Loss" ? (
+          <WeightLoss />
+        ) : profile.goal === "Weight Gain" ? (
+          <WeightGain />
+        ) : (
+          <div className="text-center p-8">
+            <h2 className="text-xl font-semibold">Choose Your Goal</h2>
+            <p className="text-foreground/70">
+              Please complete your profile and select a fitness goal.
+            </p>
+            <Link href="/profile" className="text-primary underline">
+              Complete Profile
+            </Link>
+          </div>
+        )}
       </div>
     </div>
   );
